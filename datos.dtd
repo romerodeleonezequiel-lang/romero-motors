@@ -1,0 +1,18 @@
+<!ELEMENT catalogo (script?, auto+)>
+<!ELEMENT script (#PCDATA)>
+<!ATTLIST script src CDATA #REQUIRED
+                 xmlns CDATA #IMPLIED>
+<!ELEMENT auto (marca, modelo, anio, estado, tipo, motor, transmision, kilometraje, precio, moneda, imagen, descripcion)>
+<!ATTLIST auto id CDATA #REQUIRED>
+<!ELEMENT marca (#PCDATA)>
+<!ELEMENT modelo (#PCDATA)>
+<!ELEMENT anio (#PCDATA)>
+<!ELEMENT estado (#PCDATA)>
+<!ELEMENT tipo (#PCDATA)>
+<!ELEMENT motor (#PCDATA)>
+<!ELEMENT transmision (#PCDATA)>
+<!ELEMENT kilometraje (#PCDATA)>
+<!ELEMENT precio (#PCDATA)>
+<!ELEMENT moneda (#PCDATA)>
+<!ELEMENT imagen (#PCDATA)>
+<!ELEMENT descripcion (#PCDATA)>

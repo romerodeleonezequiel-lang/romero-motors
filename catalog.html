@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Catálogo de Romero Motors: 8 autos nuevos y usados en República Dominicana, generado desde XML con XSLT.">
+  <title>Catálogo | Romero Motors</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header>
+    <div class="barra">
+      <a class="logo" href="index.html">Romero <span>Motors</span></a>
+      <nav aria-label="Navegación principal">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="about.html">Nosotros</a></li>
+          <li><a class="activo" href="catalog.html" aria-current="page">Catálogo</a></li>
+          <li><a href="contact.html">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section aria-labelledby="titulo-catalogo">
+      <h1 id="titulo-catalogo">Catálogo de autos</h1>
+      <p class="lead">8 autos, nuevos y usados. Precios en dólares (USD).</p>
+      <p class="aviso">Este catálogo se genera dinámicamente: los datos viven en <a href="datos.xml"><code>datos.xml</code></a>, se validan con <a href="datos.dtd">DTD</a> y <a href="catalogo.xsd">XSD</a>, y se transforman con <a href="catalogo.xsl">XSLT</a>. Si cambias un precio en el XML, el catálogo cambia solo.</p>
+
+      <div id="catalogo" aria-live="polite">
+        <p>Cargando catálogo…</p>
+      </div>
+
+      <noscript>
+        <p>Activa JavaScript para ver el catálogo generado por XSLT, o abre directamente <a href="datos.xml">datos.xml</a>.</p>
+      </noscript>
+
+      <p style="margin-top: 1.5rem;"><a class="boton boton-vino" href="contact.html">Preguntar por un auto</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Romero Motors &middot; Proyecto de Carlos Romero &middot; Santo Domingo, República Dominicana</p>
+    <p><a href="index.html">Inicio</a> &middot; <a href="contact.html">Contacto</a></p>
+  </footer>
+
+  <!-- Polyfill XSLT: Chrome 158 (17 nov 2026) eliminó el XSLT nativo
+       (XSLTProcessor y <?xml-stylesheet?>). Este script lo repone con
+       libxslt compilado a WebAssembly, así el catálogo sigue funcionando.
+       Solo se instala si el navegador no tiene XSLT nativo. -->
+  <script>window.xsltUsePolyfillOnlyIfNeeded = true;</script>
+  <script src="xslt-polyfill.min.js" charset="utf-8"></script>
+  <script>
+    // Catálogo dinámico: XML + XSLT en el navegador (funciona en GitHub Pages).
+    async function cargarCatalogo() {
+      var contenedor = document.getElementById('catalogo');
+      try {
+        // Esperar a que el polyfill termine de cargar su WASM, si está presente.
+        var listo = window.xsltPolyfillReady;
+        if (listo && typeof listo.then === 'function') {
+          try { await listo; } catch (e) { /* se informa abajo */ }
+        }
+        if (typeof XSLTProcessor === 'undefined') {
+          throw new Error('XSLT no disponible en este navegador.');
+        }
+        var resXml = await fetch('datos.xml');
+        var resXsl = await fetch('catalogo.xsl');
+        if (!resXml.ok || !resXsl.ok) throw new Error('No se pudieron cargar los archivos.');
+        var textoXml = await resXml.text();
+        var textoXsl = await resXsl.text();
+        var parser = new DOMParser();
+        var xml = parser.parseFromString(textoXml, 'text/xml');
+        var xsl = parser.parseFromString(textoXsl, 'text/xml');
+        if (xml.querySelector('parsererror') || xsl.querySelector('parsererror')) {
+          throw new Error('Error al leer el XML o el XSLT.');
+        }
+        var procesador = new XSLTProcessor();
+        procesador.importStylesheet(xsl);
+        var resultado = procesador.transformToDocument(xml);
+        var grid = resultado.querySelector('.catalogo-grid');
+        if (!grid) throw new Error('La transformación no generó el catálogo.');
+        contenedor.innerHTML = '';
+        contenedor.appendChild(document.importNode(grid, true));
+      } catch (e) {
+        contenedor.innerHTML = '<p class="aviso">No se pudo generar el catálogo en esta vista. Abre el sitio con un servidor local o en GitHub Pages, o consulta los datos directamente en <a href="datos.xml">datos.xml</a>.</p>';
+      }
+    }
+    cargarCatalogo();
+  </script>
+</body>
+</html>

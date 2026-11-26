@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contacta a Romero Motors para preguntar por un auto, pedir una prueba de manejo o recibir asesoría.">
+  <title>Contacto | Romero Motors</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header>
+    <div class="barra">
+      <a class="logo" href="index.html">Romero <span>Motors</span></a>
+      <nav aria-label="Navegación principal">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="about.html">Nosotros</a></li>
+          <li><a href="catalog.html">Catálogo</a></li>
+          <li><a class="activo" href="contact.html" aria-current="page">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section aria-labelledby="titulo-contacto">
+      <h1 id="titulo-contacto">Contacto</h1>
+      <p class="lead">Cuéntanos qué auto buscas y te respondemos. Todos los campos con * son obligatorios.</p>
+
+      <form id="form-contacto" novalidate>
+        <div class="campo">
+          <label for="nombre">Nombre *</label>
+          <input type="text" id="nombre" name="nombre" aria-describedby="error-nombre" required minlength="3" maxlength="80" placeholder="Tu nombre completo" autocomplete="name">
+          <span class="error" id="error-nombre" aria-live="polite"></span>
+        </div>
+
+        <div class="campo">
+          <label for="correo">Correo *</label>
+          <input type="email" id="correo" name="correo" aria-describedby="error-correo" required pattern="[^@\s]+@[^@\s]+\.[A-Za-z]{2,}" placeholder="tu@correo.com" autocomplete="email">
+          <span class="error" id="error-correo" aria-live="polite"></span>
+        </div>
+
+        <div class="campo">
+          <label for="telefono">Teléfono (opcional)</label>
+          <input type="tel" id="telefono" name="telefono" aria-describedby="error-telefono" pattern="(\+?1[\- ]?)?\(?[0-9]{3}\)?[\- ]?[0-9]{3}[\- ]?[0-9]{4}" placeholder="809-000-0000" autocomplete="tel">
+          <span class="error" id="error-telefono" aria-live="polite"></span>
+        </div>
+
+        <div class="campo">
+          <label for="interes">Me interesa *</label>
+          <select id="interes" name="interes" aria-describedby="error-interes" required>
+            <option value="">Elige una opción…</option>
+            <option value="nuevo">Un auto nuevo</option>
+            <option value="usado">Un auto usado</option>
+            <option value="prueba">Una prueba de manejo</option>
+            <option value="asesoria">Asesoría para elegir</option>
+          </select>
+          <span class="error" id="error-interes" aria-live="polite"></span>
+        </div>
+
+        <div class="campo">
+          <label for="mensaje">Mensaje *</label>
+          <textarea id="mensaje" name="mensaje" aria-describedby="error-mensaje" required minlength="10" maxlength="600" rows="5" placeholder="Ej.: Me interesa el Toyota Corolla 2024, ¿sigue disponible?"></textarea>
+          <span class="error" id="error-mensaje" aria-live="polite"></span>
+        </div>
+
+        <button type="submit">Enviar</button>
+        <p class="exito" id="mensaje-exito" role="status">¡Gracias! Los datos son válidos. Este es un sitio de demostración, así que el mensaje no se envía.</p>
+      </form>
+
+      <p class="contacto-info">Santo Domingo, República Dominicana &middot; <a href="mailto:hola@romeromotors.example">hola@romeromotors.example</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Romero Motors &middot; Proyecto de Carlos Romero &middot; Santo Domingo, República Dominicana</p>
+    <p><a href="index.html">Inicio</a> &middot; <a href="catalog.html">Catálogo</a></p>
+  </footer>
+
+  <script>
+    // Validación con HTML5 + JavaScript, con mensajes claros de error.
+    var form = document.getElementById('form-contacto');
+    var exito = document.getElementById('mensaje-exito');
+    var reglas = {
+      nombre: {
+        valido: function (c) { return c.value.trim().length >= 3; },
+        texto: 'Escribe tu nombre completo (mínimo 3 letras).'
+      },
+      correo: {
+        valido: function (c) { return c.value !== '' && c.checkValidity(); },
+        texto: 'Escribe un correo válido, por ejemplo tu@correo.com.'
+      },
+      telefono: {
+        valido: function (c) { return c.checkValidity(); },
+        texto: 'Escribe un teléfono de 10 dígitos, por ejemplo 809-000-0000.'
+      },
+      interes: {
+        valido: function (c) { return c.value !== ''; },
+        texto: 'Elige en qué estás interesado.'
+      },
+      mensaje: {
+        valido: function (c) { return c.value.trim().length >= 10; },
+        texto: 'Cuéntanos un poco más (mínimo 10 caracteres).'
+      }
+    };
+
+    function revisar(id) {
+      var campo = document.getElementById(id);
+      var ok = reglas[id].valido(campo);
+      campo.setAttribute('aria-invalid', ok ? 'false' : 'true');
+      document.getElementById('error-' + id).textContent = ok ? '' : reglas[id].texto;
+      return ok;
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var fallidos = Object.keys(reglas).filter(function (id) { return !revisar(id); });
+      if (fallidos.length) {
+        exito.style.display = 'none';
+        document.getElementById(fallidos[0]).focus();
+        return;
+      }
+      exito.style.display = 'block';
+      form.reset();
+      Object.keys(reglas).forEach(function (id) {
+        document.getElementById(id).removeAttribute('aria-invalid');
+      });
+    });
+
+    // Al corregir un campo marcado, el error se actualiza; al escribir de nuevo se oculta el aviso.
+    form.addEventListener('input', function (e) {
+      exito.style.display = 'none';
+      if (e.target.getAttribute('aria-invalid') === 'true') revisar(e.target.id);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+  <xs:element name="catalogo">
+    <xs:complexType>
+      <xs:sequence>
+        <!-- Elemento opcional <script> del polyfill XSLT (Chrome 158+):
+             va en el espacio de nombres XHTML y no se valida su contenido. -->
+        <xs:any namespace="http://www.w3.org/1999/xhtml" minOccurs="0" maxOccurs="1" processContents="skip"/>
+        <xs:element name="auto" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="marca" type="xs:string"/>
+              <xs:element name="modelo" type="xs:string"/>
+              <xs:element name="anio" type="xs:positiveInteger"/>
+              <xs:element name="estado" type="xs:string"/>
+              <xs:element name="tipo" type="xs:string"/>
+              <xs:element name="motor" type="xs:string"/>
+              <xs:element name="transmision" type="xs:string"/>
+              <xs:element name="kilometraje" type="xs:nonNegativeInteger"/>
+              <xs:element name="precio" type="xs:positiveInteger"/>
+              <xs:element name="moneda" type="xs:string"/>
+              <xs:element name="imagen" type="xs:anyURI"/>
+              <xs:element name="descripcion" type="xs:string"/>
+            </xs:sequence>
+            <xs:attribute name="id" type="xs:positiveInteger" use="required"/>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

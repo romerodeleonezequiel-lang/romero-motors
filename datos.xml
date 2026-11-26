@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="catalogo.xsl"?>
+<!DOCTYPE catalogo SYSTEM "datos.dtd">
+<catalogo>
+  <!-- Polyfill XSLT para abrir este XML directo en Chrome 158+ (17 nov 2026),
+       que ya no aplica la hoja XSLT nativa. El DTD y el XSD permiten este elemento. -->
+  <script src="xslt-polyfill.min.js" xmlns="http://www.w3.org/1999/xhtml"></script>
+  <auto id="1">
+    <marca>Toyota</marca>
+    <modelo>Corolla</modelo>
+    <anio>2024</anio>
+    <estado>Nuevo</estado>
+    <tipo>Sedán</tipo>
+    <motor>2.0L</motor>
+    <transmision>Automática</transmision>
+    <kilometraje>0</kilometraje>
+    <precio>32900</precio>
+    <moneda>USD</moneda>
+    <imagen>https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=800&amp;q=80&amp;auto=format&amp;fit=crop</imagen>
+    <descripcion>Sedán confiable, económico y el más buscado en RD.</descripcion>
+  </auto>
+  <auto id="2">
+    <marca>Honda</marca>
+    <modelo>Civic</modelo>
+    <anio>2023</anio>
+    <estado>Usado</estado>
+    <tipo>Sedán</tipo>
+    <motor>1.5L Turbo</motor>
+    <transmision>Automática</transmision>
+    <kilometraje>28500</kilometraje>
+    <precio>27900</precio>
+    <moneda>USD</moneda>
+    <imagen>https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?w=800&amp;q=80&amp;auto=format&amp;fit=crop</imagen>
+    <descripcion>Deportivo y cómodo, con motor turbo y buen consumo.</descripcion>
+  </auto>
+  <auto id="3">
+    <marca>Hyundai</marca>
+    <modelo>Sonata</modelo>
+    <anio>2022</anio>
+    <estado>Usado</estado>
+    <tipo>Sedán</tipo>
+    <motor>2.5L</motor>
+    <transmision>Automática</transmision>
+    <kilometraje>45000</kilometraje>
+    <precio>21500</precio>
+    <moneda>USD</moneda>
+    <imagen>https://images.unsplash.com/photo-1555215695-3004980ad54e?w=800&amp;q=80&amp;auto=format&amp;fit=crop</imagen>
+    <descripcion>Amplio, elegante y con buen equipamiento por su precio.</descripcion>
+  </auto>
+  <auto id="4">
+    <marca>Kia</marca>
+    <modelo>K5</modelo>
+    <anio>2024</anio>
+    <estado>Nuevo</estado>
+    <tipo>Sedán</tipo>
+    <motor>2.5L</motor>
+    <transmision>Automática</transmision>
+    <kilometraje>0</kilometraje>
+    <precio>29900</precio>
+    <moneda>USD</moneda>
+    <imagen>https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=800&amp;q=80&amp;auto=format&amp;fit=crop</imagen>
+    <descripcion>Diseño moderno y deportivo, con tecnología de serie.</descripcion>
+  </auto>
+  <auto id="5">
+    <marca>Toyota</marca>
+    <modelo>RAV4</modelo>
+    <anio>2024</anio>
+    <estado>Nuevo</estado>
+    <tipo>SUV</tipo>
+    <motor>2.5L</motor>
+    <transmision>Automática</transmision>
+    <kilometraje>0</kilometraje>
+    <precio>42900</precio>
+    <moneda>USD</moneda>
+    <imagen>https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=800&amp;q=80&amp;auto=format&amp;fit=crop</imagen>
+    <descripcion>SUV familiar, alta y segura, ideal para la ciudad y el campo.</descripcion>
+  </auto>
+  <auto id="6">
+    <marca>Honda</marca>
+    <modelo>CR-V</modelo>
+    <anio>2022</anio>
+    <estado>Usado</estado>
+    <tipo>SUV</tipo>
+    <motor>1.5L Turbo</motor>
+    <transmision>Automática</transmision>
+    <kilometraje>38000</kilometraje>
+    <precio>33500</precio>
+    <moneda>USD</moneda>
+    <imagen>https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=800&amp;q=80&amp;auto=format&amp;fit=crop</imagen>
+    <descripcion>Espaciosa, cómoda y con fama de durar muchos años.</descripcion>
+  </auto>
+  <auto id="7">
+    <marca>Toyota</marca>
+    <modelo>Hilux</modelo>
+    <anio>2023</anio>
+    <estado>Usado</estado>
+    <tipo>Pickup</tipo>
+    <motor>2.8L Diésel</motor>
+    <transmision>Automática</transmision>
+    <kilometraje>52000</kilometraje>
+    <precio>39900</precio>
+    <moneda>USD</moneda>
+    <imagen>https://images.unsplash.com/photo-1535732820275-9ffd998cac22?w=800&amp;q=80&amp;auto=format&amp;fit=crop</imagen>
+    <descripcion>Pickup fuerte, diésel, lista para trabajo y carretera.</descripcion>
+  </auto>
+  <auto id="8">
+    <marca>Hyundai</marca>
+    <modelo>Tucson</modelo>
+    <anio>2024</anio>
+    <estado>Nuevo</estado>
+    <tipo>SUV</tipo>
+    <motor>2.5L</motor>
+    <transmision>Automática</transmision>
+    <kilometraje>0</kilometraje>
+    <precio>36500</precio>
+    <moneda>USD</moneda>
+    <imagen>https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800&amp;q=80&amp;auto=format&amp;fit=crop</imagen>
+    <descripcion>SUV moderna, con diseño llamativo y buen espacio.</descripcion>
+  </auto>
+</catalogo>
