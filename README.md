@@ -1,27 +1,9 @@
-# Romero Motors — Sitio web (proyecto final)
+# Romero Motors
 
-Tienda de autos nuevos y usados en República Dominicana.
-Autor: **Carlos Romero**.
+Romero Motors es un sitio web de venta de autos nuevos y usados en República Dominicana, desarrollado como proyecto final de Diseño de Páginas Web I.
 
-## Archivos
+El sitio tiene 4 páginas (Inicio, Nosotros, Catálogo y Contacto) con HTML5 semántico y CSS externo con variables, y un catálogo dinámico de 8 vehículos (4 nuevos y 4 usados) generado desde un archivo XML mediante XSLT, validado con DTD y XSD, con precios en dólares estadounidenses.
 
-| Archivo | Qué es |
-|---|---|
-| `index.html` | Inicio: hero, 3 ventajas y tabla accesible de horarios |
-| `about.html` | Nosotros: presentación de Carlos Romero, misión y visión |
-| `catalog.html` | Catálogo dinámico (carga `datos.xml` + `catalogo.xsl` con JavaScript) |
-| `contact.html` | Formulario con validación HTML5 + JavaScript |
-| `css/styles.css` | Hoja externa: variables CSS, Flexbox, Grid, responsive y transiciones |
-| `datos.xml` | 8 autos (4 nuevos, 4 usados) |
-| `datos.dtd` | DTD para validar el XML |
-| `catalogo.xsd` | XSD para validar el XML |
-| `xslt-polyfill.min.js` | Librería de terceros que ejecuta XSLT en el navegador (licencia en `LICENSE-xslt-polyfill.txt`) |
-| `catalogo.xsl` | XSLT que transforma el XML en las tarjetas del catálogo |
+**Sitio publicado:** https://romerodeleonezequiel-lang.github.io/romero-motors/
 
-## Catálogo (XML + XSLT)
-
-- Los datos viven solo en `datos.xml`. Para cambiar un precio, un año o agregar un auto, edita ese archivo.
-- `catalog.html` usa `XSLTProcessor` en el navegador para transformar el XML con `catalogo.xsl` y mostrar las tarjetas. Funciona en GitHub Pages y con un servidor local.
-- Chrome retiró el soporte nativo de XSLT en 2026, por eso `catalog.html` usa `xslt-polyfill.min.js`. La transformación sigue definida en `catalogo.xsl`.
-- `datos.xml` conserva `<?xml-stylesheet?>`, pero abrirlo directamente solo muestra el catálogo en navegadores que todavía soportan XSLT.
-- Verificado: XML bien formado, válido contra DTD y XSD, y la transformación genera las 8 tarjetas con sus precios en USD.
+**Autor:** Carlos Romero — Estudiante de Ingeniería en Sistemas, Universidad Católica Tecnológica de Barahona (UCATEBA)
